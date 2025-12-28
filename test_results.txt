@@ -1,0 +1,121 @@
+2025-12-28 11:21:27,943 - src.engine - INFO - TASKSMITH Engine initialized for operator test_user
+2025-12-28 11:21:27,943 - src.engine - INFO - Processing operator input: crate blueprnt for lerning Python...
+2025-12-28 11:21:27,966 - src.engine - INFO - Parsed intent: create_blueprint (confidence: 0.24)
+2025-12-28 11:21:28,477 - src.engine - INFO - Processing operator input: make a gol for bilding web apps...
+2025-12-28 11:21:28,488 - src.engine - INFO - Parsed intent: create_blueprint (confidence: 0.72)
+2025-12-28 11:21:28,993 - src.engine - INFO - Processing operator input: add task for wrting documentaton...
+2025-12-28 11:21:29,002 - src.engine - INFO - Parsed intent: create_workpiece (confidence: 0.96)
+2025-12-28 11:21:29,507 - src.engine - INFO - Processing operator input: compleet the python setup tsk...
+2025-12-28 11:21:29,516 - src.engine - INFO - Parsed intent: create_workpiece (confidence: 0.72)
+2025-12-28 11:21:30,032 - src.engine - INFO - TASKSMITH Engine initialized for operator lifecycle_test
+2025-12-28 11:21:30,032 - src.engine - INFO - Processing operator input: create blueprint for mastering Python programming...
+2025-12-28 11:21:30,046 - src.engine - INFO - Parsed intent: create_blueprint (confidence: 0.96)
+2025-12-28 11:21:30,551 - src.engine - INFO - Processing operator input: create workpiece for installing Python and IDE...
+2025-12-28 11:21:30,563 - src.engine - INFO - Parsed intent: create_workpiece (confidence: 1.08)
+2025-12-28 11:21:31,068 - src.engine - INFO - Processing operator input: create workpiece for learning Python basics...
+2025-12-28 11:21:31,080 - src.engine - INFO - Parsed intent: create_workpiece (confidence: 1.08)
+2025-12-28 11:21:31,585 - src.engine - INFO - Processing operator input: create workpiece for building first project...
+2025-12-28 11:21:31,597 - src.engine - INFO - Parsed intent: create_workpiece (confidence: 1.44)
+2025-12-28 11:21:32,101 - src.engine - INFO - Processing operator input: status...
+2025-12-28 11:21:32,104 - src.engine - INFO - Parsed intent: status_request (confidence: 0.60)
+2025-12-28 11:21:32,604 - src.engine - INFO - Processing operator input: complete installing Python...
+2025-12-28 11:21:32,611 - src.engine - INFO - Parsed intent: complete_workpiece (confidence: 0.60)
+2025-12-28 11:21:33,111 - src.engine - INFO - Processing operator input: status...
+2025-12-28 11:21:33,114 - src.engine - INFO - Parsed intent: status_request (confidence: 0.60)
+2025-12-28 11:21:33,118 - src.engine - INFO - TASKSMITH Engine initialized for operator autonomy_test
+Traceback (most recent call last):
+  File "c:\Users\ashro\DataPractice\tasksmith\test_complete_workflow.py", line 285, in run_all_tests
+    test_autonomy_levels()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\ashro\DataPractice\tasksmith\test_complete_workflow.py", line 94, in test_autonomy_levels
+    observations = engine.autonomy.observe_state()
+  File "c:\Users\ashro\DataPractice\tasksmith\src\autonomy.py", line 87, in observe_state
+    DecisionType.MONITORING,
+    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'DecisionType' has no attribute 'MONITORING'
+
+======================================================================
+  TASKSMITH COMPLETE WORKFLOW TESTING SUITE
+  Deployment Readiness Validation
+======================================================================
+
+
+======================================================================
+  TEST 1: NLP Fuzzy Matching (Typos & Spelling)
+======================================================================
+
+Input: 'crate blueprnt for lerning Python'
+(Typo: crate->create, blueprnt->blueprint, lerning->learning)
+Response: [OK] Blueprint 'Lerning Python' created successfully! (Confidence: 24%)...
+
+Input: 'make a gol for bilding web apps'
+(Typo: gol->goal, bilding->building)
+Response: [OK] Blueprint 'Bilding Web Apps' created successfully! (Confidence: 72%)...
+
+Input: 'add task for wrting documentaton'
+(Typo: wrting->writing, documentaton->documentation)
+Response: [OK] Workpiece 'Wrting Documentaton' created! Effort: 4.0h, Due: 2026-01-04 (Confidence: 96%)...
+
+Input: 'compleet the python setup tsk'
+(Typo: compleet->complete, tsk->task)
+Response: [OK] Workpiece 'Tsk' created! Effort: 4.0h, Due: 2026-01-04 (Confidence: 72%)...
+
+[PASS] NLP handles typos successfully!
+
+
+======================================================================
+  TEST 2: Complete Goal Lifecycle
+======================================================================
+
+STEP 1: Creating Blueprint...
+-> [OK] Blueprint 'Mastering Python Programming' created successfully! (Confidence: 96%)
+
+STEP 2: Creating Workpieces...
+-> [OK] Workpiece 'Installing Python And Ide' created! Effort: 4.0h, Due: 2026-01-04 (Confidence: 108%)
+-> [OK] Workpiece 'Learning Python Basics' created! Effort: 4.0h, Due: 2026-01-04 (Confidence: 108%)
+-> [OK] Workpiece 'Building First Project' created! Effort: 4.0h, Due: 2026-01-04 (Confidence: 144%)
+
+STEP 3: Checking Status...
+STATUS REPORT:
+- Active workpieces: 6
+- Completed workpieces: 0
+- Overdue workpieces: 0
+- Autonomy level: OBSERVE
+
+Active workpieces:
+  [OK] Installing Python And Ide (due in 6 days)
+  [OK] Learning Python Basics (due in 6 days)
+  [OK] Building First Project (due in 6 days)
+  [OK] Installing Python And Ide (due in 6 days)
+  [OK] Learning Python Basics (due in 6 days)
+
+
+STEP 4: Completing First Workpiece...
+-> Found 2 matches: Installing Python And Ide, Installing Python And Ide. Please be more specific.
+
+STEP 5: Checking Updated Status...
+STATUS REPORT:
+- Active workpieces: 6
+- Completed workpieces: 0
+- Overdue workpieces: 0
+- Autonomy level: OBSERVE
+
+Active workpieces:
+  [OK] Installing Python And Ide (due in 6 days)
+  [OK] Learning Python Basics (due in 6 days)
+  [OK] Building First Project (due in 6 days)
+  [OK] Installing Python And Ide (due in 6 days)
+  [OK] Learning Python Basics (due in 6 days)
+
+
+[PASS] Complete goal lifecycle works!
+
+
+======================================================================
+  TEST 3: All 5 Autonomy Levels
+======================================================================
+
+LEVEL 1: OBSERVE - Monitoring and logging
+Current Level: OBSERVE
+
+[FAILED] Test suite encountered error: type object 'DecisionType' has no attribute 'MONITORING'

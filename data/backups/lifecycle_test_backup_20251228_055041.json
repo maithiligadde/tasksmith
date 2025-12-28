@@ -1,0 +1,127 @@
+{
+  "blueprints": {
+    "304db474-48ad-4541-b639-3cb400bdddd3": {
+      "operator_id": "lifecycle_test",
+      "title": "Mastering Python Programming",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "created_at": "2025-12-28T05:01:07.238393+00:00",
+      "updated_at": "2025-12-28T05:01:07.238396+00:00"
+    },
+    "1db4f34a-b343-4a22-8ba0-a0364378ba81": {
+      "operator_id": "lifecycle_test",
+      "title": "Mastering Python Programming",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "1db4f34a-b343-4a22-8ba0-a0364378ba81",
+      "created_at": "2025-12-28T05:50:40.207789+00:00",
+      "updated_at": "2025-12-28T05:50:40.207790+00:00"
+    }
+  },
+  "workpieces": {
+    "4733ee54-7120-4d15-8e35-a8da7bc915af": {
+      "blueprint_id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "title": "Installing Python And Ide",
+      "deadline": "2026-01-04T05:50:40.724694+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "4733ee54-7120-4d15-8e35-a8da7bc915af",
+      "created_at": "2025-12-28T05:50:40.724724+00:00",
+      "updated_at": "2025-12-28T05:50:40.724724+00:00"
+    },
+    "9b0b6e14-e10d-48d6-a68b-1af4dab7570a": {
+      "blueprint_id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "title": "Learning Python Basics",
+      "deadline": "2026-01-04T05:50:41.240093+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "9b0b6e14-e10d-48d6-a68b-1af4dab7570a",
+      "created_at": "2025-12-28T05:50:41.240120+00:00",
+      "updated_at": "2025-12-28T05:50:41.240120+00:00"
+    }
+  },
+  "forge_plans": {},
+  "gauges": {},
+  "tempering_reports": {},
+  "decision_logs": {
+    "49ba8c7c-82ee-499a-b046-53b1fb0421fd": {
+      "operator_id": "lifecycle_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created blueprint: Mastering Python Programming (parsed with NLP confidence: 0.96)",
+      "confidence_score": 0.96,
+      "actions_taken": [
+        {
+          "type": "CREATE_BLUEPRINT",
+          "target_id": "1db4f34a-b343-4a22-8ba0-a0364378ba81",
+          "description": "Created blueprint 'Mastering Python Programming'",
+          "parameters": {
+            "title": "Mastering Python Programming",
+            "priority": "MEDIUM"
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2025-12-28T05:50:40.212047+00:00",
+      "id": "49ba8c7c-82ee-499a-b046-53b1fb0421fd",
+      "created_at": "2025-12-28T05:50:40.212072+00:00",
+      "updated_at": "2025-12-28T05:50:40.212073+00:00"
+    },
+    "32465c27-3b9f-44b4-b497-4d917fa71d1c": {
+      "operator_id": "lifecycle_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Installing Python And Ide (parsed with NLP confidence: 1.08)",
+      "confidence_score": 1.0799999999999998,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "4733ee54-7120-4d15-8e35-a8da7bc915af",
+          "description": "Created workpiece 'Installing Python And Ide'",
+          "parameters": {
+            "title": "Installing Python And Ide",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2025-12-28T05:50:40.727763+00:00",
+      "id": "32465c27-3b9f-44b4-b497-4d917fa71d1c",
+      "created_at": "2025-12-28T05:50:40.727792+00:00",
+      "updated_at": "2025-12-28T05:50:40.727793+00:00"
+    }
+  }
+}

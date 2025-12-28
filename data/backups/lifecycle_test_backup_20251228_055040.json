@@ -1,0 +1,35 @@
+{
+  "blueprints": {
+    "304db474-48ad-4541-b639-3cb400bdddd3": {
+      "operator_id": "lifecycle_test",
+      "title": "Mastering Python Programming",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "created_at": "2025-12-28T05:01:07.238393+00:00",
+      "updated_at": "2025-12-28T05:01:07.238396+00:00"
+    },
+    "1db4f34a-b343-4a22-8ba0-a0364378ba81": {
+      "operator_id": "lifecycle_test",
+      "title": "Mastering Python Programming",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "1db4f34a-b343-4a22-8ba0-a0364378ba81",
+      "created_at": "2025-12-28T05:50:40.207789+00:00",
+      "updated_at": "2025-12-28T05:50:40.207790+00:00"
+    }
+  },
+  "workpieces": {},
+  "forge_plans": {},
+  "gauges": {},
+  "tempering_reports": {},
+  "decision_logs": {}
+}

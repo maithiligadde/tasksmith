@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  tasksmith:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    environment:
+      - TASKSMITH_OPERATOR_ID=${TASKSMITH_OPERATOR_ID:-default}
+      - TASKSMITH_DATA_DIR=/app/data
+      - FLASK_ENV=production
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-dev-secret-key}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from src.engine import TasksmithEngine; TasksmithEngine('health', '/tmp')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - tasksmith-network
+
+  # Optional: PostgreSQL for production data storage
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=tasksmith
+      - POSTGRES_USER=tasksmith
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-tasksmith_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - tasksmith-network
+    profiles:
+      - postgres
+
+  # Optional: Redis for caching and session storage
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tasksmith-network
+    profiles:
+      - redis
+
+  # Optional: Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/ssl:/etc/nginx/ssl:ro
+      - nginx_logs:/var/log/nginx
+    depends_on:
+      - tasksmith
+    networks:
+      - tasksmith-network
+    profiles:
+      - nginx
+
+volumes:
+  postgres_data:
+  redis_data:
+  nginx_logs:
+
+networks:
+  tasksmith-network:
+    driver: bridge

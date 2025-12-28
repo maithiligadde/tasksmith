@@ -1,0 +1,35 @@
+{
+  "blueprints": {
+    "2b7bfd2a-9a5a-41e2-af26-d672ac76c660": {
+      "operator_id": "default",
+      "title": "Testing tasksmith features",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "2b7bfd2a-9a5a-41e2-af26-d672ac76c660",
+      "created_at": "2025-12-25T12:03:00.765563+00:00",
+      "updated_at": "2025-12-25T12:03:00.765566+00:00"
+    },
+    "7b3929fe-d8e9-47fd-a2f4-9b962cdc70a5": {
+      "operator_id": "default",
+      "title": "Daily goals",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "7b3929fe-d8e9-47fd-a2f4-9b962cdc70a5",
+      "created_at": "2025-12-25T12:08:34.975226+00:00",
+      "updated_at": "2025-12-25T12:08:34.975229+00:00"
+    }
+  },
+  "workpieces": {},
+  "forge_plans": {},
+  "gauges": {},
+  "tempering_reports": {},
+  "decision_logs": {}
+}

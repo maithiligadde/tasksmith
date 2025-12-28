@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASKSMITH - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>TASKSMITH</h1>
+        </div>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="theme-toggle">
+                {% if theme == 'light' %}[Dark]{% else %}[Light]{% endif %}
+            </button>
+            <span class="autonomy-badge">Level: {{ autonomy_level }}</span>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Active Workpieces</h3>
+                <div class="stat-value">{{ active_workpieces }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Completed Today</h3>
+                <div class="stat-value">{{ completed_today }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Overdue</h3>
+                <div class="stat-value">{{ overdue_workpieces }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Blueprints</h3>
+                <div class="stat-value">{{ total_blueprints }}</div>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2>Recent Decisions</h2>
+            <div class="activity-list">
+                {% for decision in recent_decisions %}
+                <div class="activity-item">
+                    <div class="activity-type">{{ decision.type }}</div>
+                    <div class="activity-content">{{ decision.reasoning }}</div>
+                    <div class="activity-meta">
+                        Confidence: {{ "%.1f"|format(decision.confidence * 100) }}%
+                        • {{ decision.timestamp }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <h2>Chat with TASKSMITH</h2>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Type your message..." />
+                <button id="send-button">Send</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
