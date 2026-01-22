@@ -204,13 +204,17 @@ class TasksmithWeb:
         """Get data for main dashboard."""
         current_time = datetime.now(timezone.utc)
 
+        # Helper function to get status value
+        def get_status(workpiece):
+            return workpiece.status.value if hasattr(workpiece.status, 'value') else workpiece.status
+
         # Calculate summary stats
         active_workpieces = len([w for w in self.engine.data.workpieces.values()
-                                if w.status.value != 'COMPLETED'])
+                                if get_status(w) != 'COMPLETED'])
         completed_today = len([w for w in self.engine.data.workpieces.values()
                               if w.completed_at and w.completed_at.date() == current_time.date()])
         overdue = len([w for w in self.engine.data.workpieces.values()
-                      if w.deadline and w.deadline < current_time and w.status.value != 'COMPLETED'])
+                      if w.deadline and w.deadline < current_time and get_status(w) != 'COMPLETED'])
 
         # Get recent decision logs
         recent_decisions = sorted(

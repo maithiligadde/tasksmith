@@ -1,0 +1,84 @@
+{
+  "blueprints": {
+    "550a28f6-d267-4098-85d6-819774af4b96": {
+      "operator_id": "autonomy_test",
+      "title": "Fitness Goals",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "550a28f6-d267-4098-85d6-819774af4b96",
+      "created_at": "2026-01-22T11:27:47.882599+00:00",
+      "updated_at": "2026-01-22T11:27:47.882600+00:00"
+    }
+  },
+  "workpieces": {
+    "0c842fb9-6515-4b20-aae4-9d2214715421": {
+      "blueprint_id": "550a28f6-d267-4098-85d6-819774af4b96",
+      "title": "Morning Workout Routine",
+      "deadline": "2026-01-29T11:27:47.890150+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "0c842fb9-6515-4b20-aae4-9d2214715421",
+      "created_at": "2026-01-22T11:27:47.890163+00:00",
+      "updated_at": "2026-01-22T11:27:47.890163+00:00"
+    }
+  },
+  "forge_plans": {},
+  "gauges": {},
+  "tempering_reports": {},
+  "decision_logs": {
+    "62634e43-289f-4650-9a93-0f0b259adbb8": {
+      "operator_id": "autonomy_test",
+      "decision_type": "DecisionType.MONITORING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "State observed: 0 active, 0 overdue",
+      "confidence_score": 1.0,
+      "actions_taken": [],
+      "reversible": true,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:47.876468+00:00",
+      "id": "62634e43-289f-4650-9a93-0f0b259adbb8",
+      "created_at": "2026-01-22T11:27:47.876496+00:00",
+      "updated_at": "2026-01-22T11:27:47.876497+00:00"
+    },
+    "d5838445-dc9d-4243-9b92-60a497cf7a23": {
+      "operator_id": "autonomy_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created blueprint: Fitness Goals (parsed with NLP confidence: 1.14)",
+      "confidence_score": 1.14,
+      "actions_taken": [
+        {
+          "type": "CREATE_BLUEPRINT",
+          "target_id": "550a28f6-d267-4098-85d6-819774af4b96",
+          "description": "Created blueprint 'Fitness Goals'",
+          "parameters": {
+            "title": "Fitness Goals",
+            "priority": "MEDIUM"
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:47.883897+00:00",
+      "id": "d5838445-dc9d-4243-9b92-60a497cf7a23",
+      "created_at": "2026-01-22T11:27:47.883912+00:00",
+      "updated_at": "2026-01-22T11:27:47.883913+00:00"
+    }
+  }
+}

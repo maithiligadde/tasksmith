@@ -38,6 +38,19 @@
       "id": "257b9023-d378-4969-a3d1-95fc9854639b",
       "created_at": "2025-12-28T05:51:30.046242+00:00",
       "updated_at": "2025-12-28T05:51:30.046243+00:00"
+    },
+    "04f3ae82-15c6-4e8b-a0dd-388ca2f3defe": {
+      "operator_id": "lifecycle_test",
+      "title": "Mastering Python Programming",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "04f3ae82-15c6-4e8b-a0dd-388ca2f3defe",
+      "created_at": "2026-01-22T11:27:44.799043+00:00",
+      "updated_at": "2026-01-22T11:27:44.799044+00:00"
     }
   },
   "workpieces": {
@@ -160,6 +173,66 @@
       "id": "ab181c70-f4c7-4d75-a63e-a12468e0fa2e",
       "created_at": "2025-12-28T05:51:31.597248+00:00",
       "updated_at": "2025-12-28T05:51:31.597249+00:00"
+    },
+    "7c52a8a0-9582-4ea5-b5e5-12be794ad988": {
+      "blueprint_id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "title": "Installing Python And Ide",
+      "deadline": "2026-01-29T11:27:45.316518+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "7c52a8a0-9582-4ea5-b5e5-12be794ad988",
+      "created_at": "2026-01-22T11:27:45.316542+00:00",
+      "updated_at": "2026-01-22T11:27:45.316543+00:00"
+    },
+    "0dbdf0e6-d3d0-474a-8df0-eb7e0978f6d4": {
+      "blueprint_id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "title": "Learning Python Basics",
+      "deadline": "2026-01-29T11:27:45.834039+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "0dbdf0e6-d3d0-474a-8df0-eb7e0978f6d4",
+      "created_at": "2026-01-22T11:27:45.834064+00:00",
+      "updated_at": "2026-01-22T11:27:45.834064+00:00"
+    },
+    "b835e8c8-ebe7-4c02-9624-4cfab0ca6475": {
+      "blueprint_id": "304db474-48ad-4541-b639-3cb400bdddd3",
+      "title": "Building First Project",
+      "deadline": "2026-01-29T11:27:46.350508+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "b835e8c8-ebe7-4c02-9624-4cfab0ca6475",
+      "created_at": "2026-01-22T11:27:46.350535+00:00",
+      "updated_at": "2026-01-22T11:27:46.350536+00:00"
     }
   },
   "forge_plans": {},
@@ -315,6 +388,81 @@
       "id": "e1235648-d590-4bc5-91b8-219aa988f25f",
       "created_at": "2025-12-28T05:51:31.084877+00:00",
       "updated_at": "2025-12-28T05:51:31.084878+00:00"
+    },
+    "ff2c54fb-81cc-4e39-a6e6-60761d655e78": {
+      "operator_id": "lifecycle_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created blueprint: Mastering Python Programming (parsed with NLP confidence: 0.96)",
+      "confidence_score": 0.96,
+      "actions_taken": [
+        {
+          "type": "CREATE_BLUEPRINT",
+          "target_id": "04f3ae82-15c6-4e8b-a0dd-388ca2f3defe",
+          "description": "Created blueprint 'Mastering Python Programming'",
+          "parameters": {
+            "title": "Mastering Python Programming",
+            "priority": "MEDIUM"
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:44.800998+00:00",
+      "id": "ff2c54fb-81cc-4e39-a6e6-60761d655e78",
+      "created_at": "2026-01-22T11:27:44.801011+00:00",
+      "updated_at": "2026-01-22T11:27:44.801012+00:00"
+    },
+    "04412f80-45d4-4a19-950b-7fd7d8bf2380": {
+      "operator_id": "lifecycle_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Installing Python And Ide (parsed with NLP confidence: 1.08)",
+      "confidence_score": 1.0799999999999998,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "7c52a8a0-9582-4ea5-b5e5-12be794ad988",
+          "description": "Created workpiece 'Installing Python And Ide'",
+          "parameters": {
+            "title": "Installing Python And Ide",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:45.318442+00:00",
+      "id": "04412f80-45d4-4a19-950b-7fd7d8bf2380",
+      "created_at": "2026-01-22T11:27:45.318453+00:00",
+      "updated_at": "2026-01-22T11:27:45.318453+00:00"
+    },
+    "34939290-61fc-4537-aa2d-95fa16c58088": {
+      "operator_id": "lifecycle_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Learning Python Basics (parsed with NLP confidence: 1.08)",
+      "confidence_score": 1.0799999999999998,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "0dbdf0e6-d3d0-474a-8df0-eb7e0978f6d4",
+          "description": "Created workpiece 'Learning Python Basics'",
+          "parameters": {
+            "title": "Learning Python Basics",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:45.836158+00:00",
+      "id": "34939290-61fc-4537-aa2d-95fa16c58088",
+      "created_at": "2026-01-22T11:27:45.836170+00:00",
+      "updated_at": "2026-01-22T11:27:45.836171+00:00"
     }
   }
 }

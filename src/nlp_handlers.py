@@ -10,6 +10,13 @@ from typing import Optional
 from .models import Blueprint, Workpiece, BlueprintPriority, WorkpieceStatus, Action, DecisionType, AutonomyLevel
 
 
+def get_status_value(obj):
+    """Helper function to get status value from either enum or string."""
+    if hasattr(obj, 'value'):
+        return obj.value
+    return obj
+
+
 def handle_nlp_blueprint_creation(engine, parsed):
     """Handle blueprint creation from NLP-parsed input."""
     title = parsed.get_entity('title')
@@ -105,7 +112,9 @@ def handle_nlp_workpiece_completion(engine, parsed):
     target_lower = target.lower()
     
     for wp in engine.data.workpieces.values():
-        if wp.status != WorkpieceStatus.COMPLETED:
+        # Handle both enum and string status values
+        wp_status = get_status_value(wp.status)
+        if wp_status != 'COMPLETED':
             if target_lower in wp.title.lower():
                 matching.append(wp)
     
@@ -150,16 +159,17 @@ def handle_list_blueprints(engine):
     
     for bp in engine.data.blueprints.values():
         workpiece_count = len([w for w in engine.data.workpieces.values() if w.blueprint_id == bp.id])
-        status_icon = "✅" if bp.status.value == "COMPLETED" else "🎯"
+        status_icon = "✅" if get_status_value(bp.status) == "COMPLETED" else "🎯"
         response += f"{status_icon} {bp.title}\n"
-        response += f"   Priority: {bp.priority.value}, Workpieces: {workpiece_count}\n\n"
+        response += f"   Priority: {get_status_value(bp.priority)}, Workpieces: {workpiece_count}\n\n"
     
     return response
 
 
 def handle_list_workpieces(engine):
     """Handle request to list workpieces."""
-    active = [w for w in engine.data.workpieces.values() if w.status != WorkpieceStatus.COMPLETED]
+    # Handle both enum and string status values
+    active = [w for w in engine.data.workpieces.values() if get_status_value(w.status) != 'COMPLETED']
     
     if not active:
         return "You don't have any active workpieces. Create one with: 'create workpiece for [task]'"
@@ -170,7 +180,7 @@ def handle_list_workpieces(engine):
         days_left = (wp.deadline - datetime.now(timezone.utc)).days
         status_icon = "🔴" if days_left < 0 else "🟡" if days_left < 3 else "🟢"
         response += f"{status_icon} {wp.title}\n"
-        response += f"   Status: {wp.status.value}, Due in {days_left} days\n\n"
+        response += f"   Status: {get_status_value(wp.status)}, Due in {days_left} days\n\n"
     
     return response
 

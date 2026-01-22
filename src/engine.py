@@ -6,14 +6,14 @@ safety boundaries, and decision-making capabilities.
 """
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Optional, Any, Tuple
 from dataclasses import dataclass
 
 from .models import (
-    TasksmithData, Blueprint, Workpiece, DecisionLog,
+    TasksmithData, Blueprint, Workpiece, DecisionLog, Gauge,
     BlueprintPriority, BlueprintStatus, WorkpieceStatus,
-    DecisionType, AutonomyLevel, Action
+    DecisionType, AutonomyLevel, Action, GaugeMetricType, GaugeStatus
 )
 from .storage import Storage
 from .nlp import TasksmithNLP, Intent
@@ -23,6 +23,13 @@ from .autonomy import AutonomyEngine
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
+
+
+def get_status_value(obj):
+    """Helper function to get status value from either enum or string."""
+    if hasattr(obj, 'value'):
+        return obj.value
+    return obj
 
 
 @dataclass
@@ -93,7 +100,7 @@ class TasksmithEngine:
         # Parse with advanced NLP - understands ANY input
         parsed = self.nlp.parse(input_text, context={
             'active_workpieces': len([w for w in self.data.workpieces.values() 
-                                     if w.status != WorkpieceStatus.COMPLETED]),
+                                     if get_status_value(w.status) != 'COMPLETED']),
             'total_blueprints': len(self.data.blueprints),
             'autonomy_level': self.current_autonomy_level.value
         })
@@ -470,13 +477,15 @@ class TasksmithEngine:
         current_time = datetime.now(timezone.utc)
 
         for workpiece in self.data.workpieces.values():
+            wp_status = get_status_value(workpiece.status)
+            
             # Check for overdue workpieces
-            if (workpiece.status in [WorkpieceStatus.PLANNED, WorkpieceStatus.IN_PROGRESS] and
+            if (wp_status in ['PLANNED', 'IN_PROGRESS'] and
                 workpiece.deadline < current_time):
                 changes.append({
                     'workpiece_id': workpiece.id,
                     'change_type': 'overdue',
-                    'old_status': workpiece.status.value,
+                    'old_status': wp_status,
                     'new_status': 'overdue',
                     'deadline': workpiece.deadline.isoformat()
                 })
@@ -484,12 +493,12 @@ class TasksmithEngine:
             # Check for long-stagnant workpieces (7+ days no progress)
             last_update = max(workpiece.created_at, workpiece.updated_at)
             days_stagnant = (current_time - last_update).days
-            if days_stagnant >= 7 and workpiece.status == WorkpieceStatus.IN_PROGRESS:
+            if days_stagnant >= 7 and wp_status == 'IN_PROGRESS':
                 changes.append({
                     'workpiece_id': workpiece.id,
                     'change_type': 'stagnant',
                     'days_stagnant': days_stagnant,
-                    'status': workpiece.status.value
+                    'status': wp_status
                 })
 
         return changes
@@ -508,19 +517,19 @@ class TasksmithEngine:
 
         # Calculate consistency (completion rate vs planned)
         total_planned = len([w for w in self.data.workpieces.values()
-                           if w.status in [WorkpieceStatus.PLANNED, WorkpieceStatus.IN_PROGRESS]])
+                           if get_status_value(w.status) in ['PLANNED', 'IN_PROGRESS']])
         consistency = velocity / max(total_planned, 1)  # Avoid division by zero
 
         # Calculate procrastination score (overdue workpieces ratio)
         overdue_count = len([w for w in self.data.workpieces.values()
-                           if w.deadline < current_time and w.status != WorkpieceStatus.COMPLETED])
+                           if w.deadline < current_time and get_status_value(w.status) != 'COMPLETED'])
         total_active = len([w for w in self.data.workpieces.values()
-                          if w.status != WorkpieceStatus.COMPLETED])
+                          if get_status_value(w.status) != 'COMPLETED'])
         procrastination = overdue_count / max(total_active, 1)
 
         # Calculate overload indicator (high workload density)
         active_workpieces = [w for w in self.data.workpieces.values()
-                           if w.status == WorkpieceStatus.IN_PROGRESS]
+                           if get_status_value(w.status) == 'IN_PROGRESS']
         total_effort = sum(w.estimated_effort for w in active_workpieces)
         overload = total_effort / 40.0  # Assuming 40 hours/week capacity
 
@@ -703,7 +712,7 @@ class TasksmithEngine:
         current_time = datetime.now(timezone.utc)
         overdue_workpieces = [
             w for w in self.data.workpieces.values()
-            if w.deadline < current_time and w.status != WorkpieceStatus.COMPLETED
+            if w.deadline < current_time and get_status_value(w.status) != 'COMPLETED'
         ]
 
         if overdue_workpieces:
@@ -823,7 +832,7 @@ class TasksmithEngine:
         # Check for severely overdue workpieces
         severely_overdue = [
             w for w in self.data.workpieces.values()
-            if w.deadline < current_time and w.status != WorkpieceStatus.COMPLETED and
+            if w.deadline < current_time and get_status_value(w.status) != 'COMPLETED' and
             (current_time - w.deadline).days >= 7
         ]
 
@@ -838,7 +847,7 @@ class TasksmithEngine:
         # Check for stagnant workpieces
         stagnant = [
             w for w in self.data.workpieces.values()
-            if w.status == WorkpieceStatus.IN_PROGRESS and
+            if get_status_value(w.status) == 'IN_PROGRESS' and
             (current_time - w.updated_at).days >= 14
         ]
 
@@ -937,17 +946,17 @@ class TasksmithEngine:
         """Handle status information requests."""
         active_workpieces = [
             w for w in self.data.workpieces.values()
-            if w.status != WorkpieceStatus.COMPLETED
+            if get_status_value(w.status) != 'COMPLETED'
         ]
 
         completed_count = len([
             w for w in self.data.workpieces.values()
-            if w.status == WorkpieceStatus.COMPLETED
+            if get_status_value(w.status) == 'COMPLETED'
         ])
 
         overdue_count = len([
             w for w in self.data.workpieces.values()
-            if w.deadline < datetime.now(timezone.utc) and w.status != WorkpieceStatus.COMPLETED
+            if w.deadline < datetime.now(timezone.utc) and get_status_value(w.status) != 'COMPLETED'
         ])
 
         response = f"STATUS REPORT:\n"
@@ -1054,7 +1063,7 @@ Current level: {self.current_autonomy_level.value}
         current_time = datetime.now(timezone.utc)
         active_workpieces = [
             w for w in self.data.workpieces.values()
-            if w.status in [WorkpieceStatus.PLANNED, WorkpieceStatus.IN_PROGRESS]
+            if get_status_value(w.status) in ['PLANNED', 'IN_PROGRESS']
         ]
 
         # Suggestion 1: Check for overdue workpieces
@@ -1300,7 +1309,7 @@ Try starting with: "create blueprint for [your goal]"
         # Find highest priority incomplete workpiece
         active_workpieces = [
             wp for wp in self.data.workpieces.values()
-            if wp.status in [WorkpieceStatus.PLANNED, WorkpieceStatus.IN_PROGRESS]
+            if get_status_value(wp.status) in ['PLANNED', 'IN_PROGRESS']
         ]
 
         if not active_workpieces:
@@ -1315,7 +1324,7 @@ Try starting with: "create blueprint for [your goal]"
         recommended = sorted_workpieces[0]
 
         days_left = (recommended.deadline - datetime.now(timezone.utc)).days
-        status_info = "not started" if recommended.status == WorkpieceStatus.PLANNED else "in progress"
+        status_info = "not started" if get_status_value(recommended.status) == 'PLANNED' else "in progress"
 
         return f"""
 🎯 RECOMMENDED: '{recommended.title}'

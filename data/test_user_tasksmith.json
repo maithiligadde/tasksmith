@@ -77,6 +77,32 @@
       "id": "1a9019fb-7990-4488-b6db-c5967ece3855",
       "created_at": "2025-12-28T05:51:28.488435+00:00",
       "updated_at": "2025-12-28T05:51:28.488438+00:00"
+    },
+    "db44aa94-72cd-4d06-9051-6c074f424421": {
+      "operator_id": "test_user",
+      "title": "Lerning Python",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "db44aa94-72cd-4d06-9051-6c074f424421",
+      "created_at": "2026-01-22T11:27:42.737595+00:00",
+      "updated_at": "2026-01-22T11:27:42.737596+00:00"
+    },
+    "4a9b101d-2531-4d9b-80ff-6adce0b35bc8": {
+      "operator_id": "test_user",
+      "title": "Bilding Web Apps",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "4a9b101d-2531-4d9b-80ff-6adce0b35bc8",
+      "created_at": "2026-01-22T11:27:43.254298+00:00",
+      "updated_at": "2026-01-22T11:27:43.254299+00:00"
     }
   },
   "workpieces": {
@@ -199,6 +225,46 @@
       "id": "b89b7c73-fff5-4737-bb7d-ca3bd8fee0c9",
       "created_at": "2025-12-28T05:51:29.516121+00:00",
       "updated_at": "2025-12-28T05:51:29.516122+00:00"
+    },
+    "bc17225a-024a-4994-bf8e-7ff5a9ac8684": {
+      "blueprint_id": "1fdf8d00-4144-4db2-82a7-a0ec1b8ae041",
+      "title": "Wrting Documentaton",
+      "deadline": "2026-01-29T11:27:43.766041+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "bc17225a-024a-4994-bf8e-7ff5a9ac8684",
+      "created_at": "2026-01-22T11:27:43.766061+00:00",
+      "updated_at": "2026-01-22T11:27:43.766061+00:00"
+    },
+    "b3453c3e-eefc-4750-8b41-04c0511278e5": {
+      "blueprint_id": "1fdf8d00-4144-4db2-82a7-a0ec1b8ae041",
+      "title": "Tsk",
+      "deadline": "2026-01-29T11:27:44.280359+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "b3453c3e-eefc-4750-8b41-04c0511278e5",
+      "created_at": "2026-01-22T11:27:44.280383+00:00",
+      "updated_at": "2026-01-22T11:27:44.280384+00:00"
     }
   },
   "forge_plans": {},
@@ -429,6 +495,81 @@
       "id": "56051221-bf1b-4743-9f01-2aaeff104a0e",
       "created_at": "2025-12-28T05:51:29.007087+00:00",
       "updated_at": "2025-12-28T05:51:29.007088+00:00"
+    },
+    "4ebbd714-0b53-4c1b-9b99-78dee7e56597": {
+      "operator_id": "test_user",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created blueprint: Lerning Python (parsed with NLP confidence: 0.24)",
+      "confidence_score": 0.24,
+      "actions_taken": [
+        {
+          "type": "CREATE_BLUEPRINT",
+          "target_id": "db44aa94-72cd-4d06-9051-6c074f424421",
+          "description": "Created blueprint 'Lerning Python'",
+          "parameters": {
+            "title": "Lerning Python",
+            "priority": "MEDIUM"
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:42.739075+00:00",
+      "id": "4ebbd714-0b53-4c1b-9b99-78dee7e56597",
+      "created_at": "2026-01-22T11:27:42.739084+00:00",
+      "updated_at": "2026-01-22T11:27:42.739085+00:00"
+    },
+    "c3d63d49-4cf7-44c5-9245-24bccd0fbfff": {
+      "operator_id": "test_user",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created blueprint: Bilding Web Apps (parsed with NLP confidence: 0.72)",
+      "confidence_score": 0.72,
+      "actions_taken": [
+        {
+          "type": "CREATE_BLUEPRINT",
+          "target_id": "4a9b101d-2531-4d9b-80ff-6adce0b35bc8",
+          "description": "Created blueprint 'Bilding Web Apps'",
+          "parameters": {
+            "title": "Bilding Web Apps",
+            "priority": "MEDIUM"
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:43.257182+00:00",
+      "id": "c3d63d49-4cf7-44c5-9245-24bccd0fbfff",
+      "created_at": "2026-01-22T11:27:43.257200+00:00",
+      "updated_at": "2026-01-22T11:27:43.257200+00:00"
+    },
+    "1aa0955d-93e2-44f3-a209-6a268ae1a935": {
+      "operator_id": "test_user",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Wrting Documentaton (parsed with NLP confidence: 0.96)",
+      "confidence_score": 0.96,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "bc17225a-024a-4994-bf8e-7ff5a9ac8684",
+          "description": "Created workpiece 'Wrting Documentaton'",
+          "parameters": {
+            "title": "Wrting Documentaton",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:43.767584+00:00",
+      "id": "1aa0955d-93e2-44f3-a209-6a268ae1a935",
+      "created_at": "2026-01-22T11:27:43.767594+00:00",
+      "updated_at": "2026-01-22T11:27:43.767595+00:00"
     }
   }
 }

@@ -18,6 +18,13 @@ from .models import (
 )
 
 
+def get_status_value(obj):
+    """Helper function to get status value from either enum or string."""
+    if hasattr(obj, 'value'):
+        return obj.value
+    return obj
+
+
 @dataclass
 class Suggestion:
     """A system-generated suggestion."""
@@ -70,16 +77,16 @@ class AutonomyEngine:
             'timestamp': now,
             'total_blueprints': len(data.blueprints),
             'active_blueprints': len([b for b in data.blueprints.values() 
-                                     if b.status == BlueprintStatus.ACTIVE]),
+                                     if get_status_value(b.status) == 'ACTIVE']),
             'total_workpieces': len(data.workpieces),
             'active_workpieces': len([w for w in data.workpieces.values() 
-                                     if w.status not in [WorkpieceStatus.COMPLETED, WorkpieceStatus.ABANDONED]]),
+                                     if get_status_value(w.status) not in ['COMPLETED', 'ABANDONED']]),
             'completed_workpieces': len([w for w in data.workpieces.values() 
-                                        if w.status == WorkpieceStatus.COMPLETED]),
+                                        if get_status_value(w.status) == 'COMPLETED']),
             'overdue_workpieces': len([w for w in data.workpieces.values() 
-                                      if w.deadline < now and w.status != WorkpieceStatus.COMPLETED]),
+                                      if w.deadline < now and get_status_value(w.status) != 'COMPLETED']),
             'in_progress_workpieces': len([w for w in data.workpieces.values() 
-                                          if w.status == WorkpieceStatus.IN_PROGRESS]),
+                                          if get_status_value(w.status) == 'IN_PROGRESS']),
         }
         
         # Log observation
@@ -109,7 +116,7 @@ class AutonomyEngine:
         
         # Suggestion 1: Stalled workpieces (not started after 2 days)
         for wp in data.workpieces.values():
-            if wp.status == WorkpieceStatus.PLANNED:
+            if get_status_value(wp.status) == 'PLANNED':
                 days_since_creation = (now - wp.created_at).days
                 if days_since_creation >= 2:
                     suggestion = Suggestion(
@@ -131,7 +138,7 @@ class AutonomyEngine:
         
         # Suggestion 2: Overdue items need attention
         overdue = [w for w in data.workpieces.values() 
-                  if w.deadline < now and w.status not in [WorkpieceStatus.COMPLETED, WorkpieceStatus.ABANDONED]]
+                  if w.deadline < now and get_status_value(w.status) not in ['COMPLETED', 'ABANDONED']]
         
         if overdue:
             overdue_list = ', '.join([f"'{w.title}'" for w in overdue[:3]])
@@ -148,7 +155,7 @@ class AutonomyEngine:
         
         # Suggestion 3: High effort items need breakdown
         high_effort = [w for w in data.workpieces.values()
-                      if w.estimated_effort > 8.0 and w.status == WorkpieceStatus.PLANNED]
+                      if w.estimated_effort > 8.0 and get_status_value(w.status) == 'PLANNED']
         
         for wp in high_effort:
             suggestion = Suggestion(
@@ -165,7 +172,7 @@ class AutonomyEngine:
         
         # Suggestion 4: No workpieces for blueprints
         for bp in data.blueprints.values():
-            if bp.status == BlueprintStatus.ACTIVE:
+            if get_status_value(bp.status) == 'ACTIVE':
                 wp_count = len([w for w in data.workpieces.values() if w.blueprint_id == bp.id])
                 if wp_count == 0:
                     suggestion = Suggestion(
@@ -208,7 +215,7 @@ class AutonomyEngine:
         
         # Action 1: Auto-start workpieces that are due soon (within 2 days) and still PLANNED
         for wp in data.workpieces.values():
-            if wp.status == WorkpieceStatus.PLANNED:
+            if get_status_value(wp.status) == 'PLANNED':
                 days_until_due = (wp.deadline - now).days
                 if 0 <= days_until_due <= 2:
                     # AUTO-ACT: Move to IN_PROGRESS
@@ -225,7 +232,7 @@ class AutonomyEngine:
         
         # Action 2: Auto-adjust priority for overdue items
         overdue = [w for w in data.workpieces.values()
-                  if w.deadline < now and w.status == WorkpieceStatus.IN_PROGRESS]
+                  if w.deadline < now and get_status_value(w.status) == 'IN_PROGRESS']
         
         for wp in overdue:
             if wp.priority < 9:  # Boost priority if not already max
@@ -245,7 +252,7 @@ class AutonomyEngine:
         # Action 3: Auto-organize workpieces by upcoming deadlines
         # (This is a metadata action, doesn't modify workpieces)
         active_workpieces = [w for w in data.workpieces.values()
-                            if w.status in [WorkpieceStatus.PLANNED, WorkpieceStatus.IN_PROGRESS]]
+                            if get_status_value(w.status) in ['PLANNED', 'IN_PROGRESS']]
         
         if active_workpieces:
             sorted_by_deadline = sorted(active_workpieces, key=lambda w: w.deadline)
@@ -286,7 +293,7 @@ class AutonomyEngine:
         
         # Escalation 1: Multiple overdue workpieces (CRITICAL)
         overdue = [w for w in data.workpieces.values()
-                  if w.deadline < now and w.status not in [WorkpieceStatus.COMPLETED, WorkpieceStatus.ABANDONED]]
+                  if w.deadline < now and get_status_value(w.status) not in ['COMPLETED', 'ABANDONED']]
         
         if len(overdue) >= 3:
             escalation = Escalation(
@@ -320,11 +327,11 @@ class AutonomyEngine:
         
         # Escalation 3: Blueprint with all workpieces stalled (HIGH)
         for bp in data.blueprints.values():
-            if bp.status == BlueprintStatus.ACTIVE:
+            if get_status_value(bp.status) == 'ACTIVE':
                 bp_workpieces = [w for w in data.workpieces.values() if w.blueprint_id == bp.id]
                 if bp_workpieces:
                     stalled = [w for w in bp_workpieces 
-                              if w.status == WorkpieceStatus.PLANNED 
+                              if get_status_value(w.status) == 'PLANNED' 
                               and (now - w.created_at).days >= 5]
                     
                     if len(stalled) >= 3:

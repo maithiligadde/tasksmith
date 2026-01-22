@@ -1,0 +1,199 @@
+{
+  "blueprints": {
+    "f3ee51a3-3e98-487d-89f4-9637ae750df0": {
+      "operator_id": "auto_test",
+      "title": "Building A Mobile App",
+      "description": null,
+      "priority": "BlueprintPriority.MEDIUM",
+      "deadline": null,
+      "status": "BlueprintStatus.ACTIVE",
+      "tags": [],
+      "metadata": {},
+      "id": "f3ee51a3-3e98-487d-89f4-9637ae750df0",
+      "created_at": "2026-01-22T11:27:52.531455+00:00",
+      "updated_at": "2026-01-22T11:27:52.531456+00:00"
+    }
+  },
+  "workpieces": {
+    "1759054d-2be0-4fa9-8965-cb049b187979": {
+      "blueprint_id": "f3ee51a3-3e98-487d-89f4-9637ae750df0",
+      "title": "Designing Ui Mockups",
+      "deadline": "2026-01-29T11:27:52.539650+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "1759054d-2be0-4fa9-8965-cb049b187979",
+      "created_at": "2026-01-22T11:27:52.539668+00:00",
+      "updated_at": "2026-01-22T11:27:52.539669+00:00"
+    },
+    "8c019fea-5dac-4717-8d1e-570ccfe312e9": {
+      "blueprint_id": "f3ee51a3-3e98-487d-89f4-9637ae750df0",
+      "title": "Setting Up Development Environment",
+      "deadline": "2026-01-29T11:27:52.549050+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "8c019fea-5dac-4717-8d1e-570ccfe312e9",
+      "created_at": "2026-01-22T11:27:52.549070+00:00",
+      "updated_at": "2026-01-22T11:27:52.549070+00:00"
+    },
+    "787e06e5-ff81-42c5-8e3b-265b5b057db5": {
+      "blueprint_id": "f3ee51a3-3e98-487d-89f4-9637ae750df0",
+      "title": "Writing Backend Api",
+      "deadline": "2026-01-29T11:27:52.555867+00:00",
+      "description": null,
+      "estimated_effort": 4.0,
+      "actual_effort": null,
+      "priority": 5,
+      "dependencies": [],
+      "status": "WorkpieceStatus.PLANNED",
+      "assigned_date": null,
+      "completed_at": null,
+      "energy_requirement": "EnergyRequirement.MEDIUM",
+      "tags": [],
+      "confidence_score": 0.5,
+      "replan_count": 0,
+      "id": "787e06e5-ff81-42c5-8e3b-265b5b057db5",
+      "created_at": "2026-01-22T11:27:52.555878+00:00",
+      "updated_at": "2026-01-22T11:27:52.555879+00:00"
+    }
+  },
+  "forge_plans": {},
+  "gauges": {},
+  "tempering_reports": {},
+  "decision_logs": {
+    "90639c6b-2a7c-4484-97c0-a5601f033d00": {
+      "operator_id": "auto_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created blueprint: Building A Mobile App (parsed with NLP confidence: 1.28)",
+      "confidence_score": 1.28,
+      "actions_taken": [
+        {
+          "type": "CREATE_BLUEPRINT",
+          "target_id": "f3ee51a3-3e98-487d-89f4-9637ae750df0",
+          "description": "Created blueprint 'Building A Mobile App'",
+          "parameters": {
+            "title": "Building A Mobile App",
+            "priority": "MEDIUM"
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:52.532526+00:00",
+      "id": "90639c6b-2a7c-4484-97c0-a5601f033d00",
+      "created_at": "2026-01-22T11:27:52.532537+00:00",
+      "updated_at": "2026-01-22T11:27:52.532538+00:00"
+    },
+    "dbf2729f-7178-4901-9124-c3e587a2702e": {
+      "operator_id": "auto_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Designing Ui Mockups (parsed with NLP confidence: 1.08)",
+      "confidence_score": 1.0799999999999998,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "1759054d-2be0-4fa9-8965-cb049b187979",
+          "description": "Created workpiece 'Designing Ui Mockups'",
+          "parameters": {
+            "title": "Designing Ui Mockups",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:52.540484+00:00",
+      "id": "dbf2729f-7178-4901-9124-c3e587a2702e",
+      "created_at": "2026-01-22T11:27:52.540494+00:00",
+      "updated_at": "2026-01-22T11:27:52.540494+00:00"
+    },
+    "0f99fa7c-05f6-42e1-9c82-8f3d29ca8a44": {
+      "operator_id": "auto_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Setting Up Development Environment (parsed with NLP confidence: 1.08)",
+      "confidence_score": 1.0799999999999998,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "8c019fea-5dac-4717-8d1e-570ccfe312e9",
+          "description": "Created workpiece 'Setting Up Development Environment'",
+          "parameters": {
+            "title": "Setting Up Development Environment",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:52.550005+00:00",
+      "id": "0f99fa7c-05f6-42e1-9c82-8f3d29ca8a44",
+      "created_at": "2026-01-22T11:27:52.550013+00:00",
+      "updated_at": "2026-01-22T11:27:52.550014+00:00"
+    },
+    "7586936d-fc8e-4929-8a55-77c5a7c8af31": {
+      "operator_id": "auto_test",
+      "decision_type": "DecisionType.PLANNING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "Created workpiece: Writing Backend Api (parsed with NLP confidence: 1.08)",
+      "confidence_score": 1.0799999999999998,
+      "actions_taken": [
+        {
+          "type": "CREATE_WORKPIECE",
+          "target_id": "787e06e5-ff81-42c5-8e3b-265b5b057db5",
+          "description": "Created workpiece 'Writing Backend Api'",
+          "parameters": {
+            "title": "Writing Backend Api",
+            "effort": 4.0
+          }
+        }
+      ],
+      "reversible": false,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:52.556740+00:00",
+      "id": "7586936d-fc8e-4929-8a55-77c5a7c8af31",
+      "created_at": "2026-01-22T11:27:52.556746+00:00",
+      "updated_at": "2026-01-22T11:27:52.556746+00:00"
+    },
+    "16ff057d-0010-4050-9190-a8bd096f8a72": {
+      "operator_id": "auto_test",
+      "decision_type": "DecisionType.MONITORING",
+      "autonomy_level": "AutonomyLevel.OBSERVE",
+      "context": {},
+      "reasoning": "State observed: 3 active, 0 overdue",
+      "confidence_score": 1.0,
+      "actions_taken": [],
+      "reversible": true,
+      "quenched": false,
+      "timestamp": "2026-01-22T11:27:52.556762+00:00",
+      "id": "16ff057d-0010-4050-9190-a8bd096f8a72",
+      "created_at": "2026-01-22T11:27:52.556766+00:00",
+      "updated_at": "2026-01-22T11:27:52.556766+00:00"
+    }
+  }
+}
